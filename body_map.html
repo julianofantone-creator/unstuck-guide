@@ -74,6 +74,7 @@
   </aside>
 </div>
 <p class="foot">UNSTUCK — the honest healing book. Education only, not medical advice. Sharp pain, numbness, chest pain, or pain after injury: see a doctor before rolling anything out.</p>
+<p class="foot" style="margin-top:0;">Show a friend? Just hand them this link. The map is free forever, and the printable version lives in the book's kit.</p>
 <script>
 const AREAS = {
   1:{name:"Scalp & temples", side:"front", pins:[[100,30]], tool:"finger pads",
@@ -155,15 +156,19 @@ function build(){
   select(10);
 }
 function select(id){
+  let seen=[]; try{seen=JSON.parse(localStorage.getItem("unstuck_seen")||"[]");}catch(e){seen=[];}
+  if(!seen.includes(id)){seen.push(id);try{localStorage.setItem("unstuck_seen",JSON.stringify(seen));}catch(e){}}
   const a=AREAS[id];
   document.querySelectorAll(".hot").forEach(h=>h.classList.toggle("active",h.dataset.id===String(id)));
   document.querySelectorAll("#list button").forEach(b=>b.classList.toggle("active",b.dataset.id===String(id)));
   document.getElementById("selName").textContent=a.name;
-  document.getElementById("selNo").textContent="area "+id+" of 15";
+  document.getElementById("selNo").textContent="area "+id+" of 15 · you have met "+seen.length+" of 15";
   document.getElementById("detName").textContent=a.name;
   document.getElementById("detMeta").textContent=`${a.tool} · ~2 minutes · Part 2: Release`;
   document.getElementById("detText").textContent=a.how;
-  document.getElementById("detGo").textContent="Full routine, label and cautions: Part 2 of UNSTUCK.";
+  document.getElementById("detGo").innerHTML=seen.length===15
+    ? "All fifteen. That is the whole map. The book adds the labels and the sources: <a href='https://julianofantone-creator.github.io/unstuck-guide/' style='color:#e8a33d;text-decoration:underline;'>get the book</a>."
+    : "Full routine, label and cautions: Part 2 of UNSTUCK. <a href='https://julianofantone-creator.github.io/unstuck-guide/' style='color:#e8a33d;text-decoration:underline;'>Get the book</a>.";
   // keep the selected item visible in the list
   const btn=[...document.querySelectorAll("#list button")].find(b=>b.dataset.id===String(id));
   if(btn) btn.scrollIntoView({block:"nearest", behavior:"smooth"});
