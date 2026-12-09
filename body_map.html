@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNSTUCK — The Body Map</title>
+<style>
+  :root{
+    --ink:#0e0e10; --ink2:#17171a; --paper:#fbfaf6; --muted:#9b9a94;
+    --amber:#e8a33d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--ink); color:var(--paper); font-family:'Public Sans','Segoe UI',system-ui,sans-serif;}
+  body{padding:24px 20px 60px; max-width:1080px; margin:0 auto;}
+  header{display:flex; align-items:baseline; gap:14px; margin-bottom:6px; flex-wrap:wrap;}
+  h1{font-family:Georgia,'Times New Roman',serif; font-size:clamp(28px,4.5vw,44px); font-weight:700; letter-spacing:.5px;}
+  h1 .dot{color:var(--amber);}
+  .tag{color:var(--muted); font-size:13px; letter-spacing:1.5px; text-transform:uppercase;}
+  .sub{color:var(--muted); font-size:15px; margin:10px 0 26px; max-width:640px; line-height:1.55;}
+  .wrap{display:grid; grid-template-columns: 1.1fr minmax(300px,1fr); gap:28px; align-items:start;}
+  @media (max-width:860px){ .wrap{grid-template-columns:1fr;} }
+  .figs{display:grid; grid-template-columns:1fr 1fr; gap:12px; background:var(--ink2); border:1px solid #26262a; border-radius:18px; padding:20px 12px 12px;}
+  svg{width:100%; height:auto; display:block;}
+  .figtitle{text-align:center; color:var(--muted); font-size:12px; letter-spacing:2px; text-transform:uppercase; margin-top:8px;}
+  .hot{cursor:pointer;}
+  .hot .ring{fill:none; stroke:var(--amber); stroke-width:2; opacity:0;}
+  .hot .pin{fill:var(--amber);}
+  .hot text{fill:#0e0e10; font-size:11px; font-weight:700; text-anchor:middle; dominant-baseline:central; font-family:'Public Sans',sans-serif;}
+  .hot:hover .ring, .hot.active .ring{opacity:.95; animation:pulse 1.8s infinite;}
+  .hot.active .pin{fill:#ffffff;}
+  .hot .ring{transform-origin:center; transform-box:fill-box;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.35);}}
+  .body-shape{fill:none; stroke:#74736c; stroke-width:17; stroke-linecap:round; stroke-linejoin:round;}
+  .panel{background:var(--ink2); border:1px solid #26262a; border-radius:18px; padding:24px;}
+  .panel .area-no{color:var(--muted); font-size:12px; letter-spacing:2px; text-transform:uppercase;}
+  .panel h2{font-family:Georgia,serif; font-size:22px; color:var(--amber); margin:2px 0 4px;}
+  .list{display:flex; flex-direction:column; gap:7px; margin-top:16px; max-height:420px; overflow-y:auto;}
+  .list button{display:block; width:100%; text-align:left; background:#1d1d20; border:1px solid #2c2c30; color:var(--paper);
+    padding:10px 13px; border-radius:11px; cursor:pointer; font-size:13.5px; font-family:inherit; transition:.15s;}
+  .list button:hover{border-color:var(--amber);}
+  .list button.active{border-color:var(--amber); background:#241f15;}
+  .detail{margin-top:22px; border-top:1px solid #26262a; padding-top:18px;}
+  .detail h3{font-family:Georgia,serif; font-size:20px; margin-bottom:8px;}
+  .detail .meta{font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+  .detail p{color:#d8d6cf; line-height:1.6; font-size:14.5px;}
+  .detail .go{margin-top:14px; color:var(--amber); font-size:13.5px;}
+  .foot{margin-top:26px; color:#6d6c66; font-size:12.5px; line-height:1.55;}
+</style>
+</head>
+<body>
+<header><h1>Where are you <span class="dot">stuck?</span></h1><span class="tag">the body map</span></header>
+<p class="sub">Tap a spot. Get the release. Every point below pairs with a ~2-minute routine from the book — honest labels, real sources, no miracle talk.</p>
+<div class="wrap">
+  <div class="figs">
+    <div>
+      <svg id="front" viewBox="0 0 200 520" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="figtitle">front</div>
+    </div>
+    <div>
+      <svg id="back" viewBox="0 0 200 520" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="figtitle">back</div>
+    </div>
+  </div>
+  <aside class="panel">
+    <h2 id="selName">Pick a spot</h2>
+    <div class="area-no" id="selNo"></div>
+    <div class="list" id="list"></div>
+    <div class="detail" id="detail">
+      <h3 id="detName">How it works</h3>
+      <div class="meta" id="detMeta">15 areas · ~2 minutes each</div>
+      <p id="detText">Hover or tap any numbered point on the bodies. Each opens a short, safe release routine for that spot — the same ones in Part 2 of the book, minus the fluff.</p>
+      <p class="go" id="detGo"></p>
+    </div>
+  </aside>
+</div>
+<p class="foot">UNSTUCK — the honest healing book. Education only, not medical advice. Sharp pain, numbness, chest pain, or pain after injury: see a doctor before rolling anything out.</p>
+<script>
+const AREAS = {
+  1:{name:"Scalp & temples", side:"front", pins:[[100,30]], tool:"finger pads",
+     how:"Slow circles with flattened fingertips from the hairline back toward the crown, then down past the ears. Add a long exhale on each circle. Two minutes resets more than just the scalp — the jaw and neck ride along."},
+  2:{name:"Jaw", side:"front", pins:[[86,62],[114,62]], tool:"finger pads",
+     how:"Find the rubbery muscle just in front of the ear lobe and press in with steady, medium pressure. Ten slow circles each side. Let the jaw hang slack between them — most people find they've been clenching all day."},
+  3:{name:"Neck & upper traps", side:"front", pins:[[100,80]], tool:"ball + wall",
+     how:"Pin a soft ball between the top of your shoulder and the wall, lean in slowly, and take six long breaths. Move it a thumb-width at a time. If you feel fuzziness or zinging into the arm, back off the pressure at once."},
+  4:{name:"Shoulders", side:"front", pins:[[66,112],[134,112]], tool:"hand",
+     how:"Reach across and knead the top ridge of the opposite shoulder like dough. Then roll that shoulder backward ten times, big and slow, and shake the arm out. Check how high the shoulder was riding before you started."},
+  5:{name:"Chest", side:"front", pins:[[100,118]], tool:"ball + wall",
+     how:"Face the wall with the ball pressed just under the collarbone but off the bone. Lean in gently and take six slow breaths, then walk it an inch outward for a second pass. Tight here comes from rounding forward all day."},
+  6:{name:"Forearms & hands", side:"front", pins:[[48,200],[152,200]], tool:"hand",
+     how:"Grip the inner forearm like a sleeve and knead from wrist to elbow in slow sweeps. Then stretch: palm up, gently pull the fingers back for five breaths per side. Typing hands love this one."},
+  7:{name:"Hip flexors", side:"front", pins:[[88,188],[112,188]], tool:"half-kneel",
+     how:"Half-kneel with one knee down. Tuck the tailbone slightly and shift your hips forward until the front of the down leg pulls — pull, not pain. Five slow breaths. Two rounds per side. Sitting shortens these faster than any stretch lengthens them."},
+  8:{name:"Quads", side:"front", pins:[[79,260],[121,260]], tool:"foam roller",
+     how:"Roll the front of the thigh from knee to hip in slow passes, stopping on tender sections for five breaths. Keep the knee joint out of it. One minute per leg. If rolling hurts more than a 6 out of 10, ease off or use a softer roller."},
+  9:{name:"Feet", side:"front", pins:[[66,435],[134,435]], tool:"ball (standing)",
+     how:"Stand and roll the arch and forefoot over a firm ball. Start with one hand on the wall, then add weight as it eases. Two minutes per foot, then spread all ten toes wide. Feet hold the top of a chain that runs all the way to your neck."},
+  10:{name:"Upper back", side:"back", pins:[[100,110]], tool:"ball + wall",
+     how:"Pin the ball beside the shoulder blade, reach that arm overhead, and take slow breaths as the blade glides around the ball. Work outside the spine only. If the arm tingles, lighten off."},
+  11:{name:"Mid back", side:"back", pins:[[100,150]], tool:"foam roller",
+     how:"Hug your ribs with your arms (this spreads the shoulder blades) and roll slowly from the bottom of the ribs up to the shoulder blades. Never roll the low back or the neck. One slow minute is plenty."},
+  12:{name:"Low back", side:"back", pins:[[100,200]], tool:"ball + wall",
+     how:"Pin the ball beside the spine — never on it — in the small of your back. Lean into the wall and take six slow breaths, then shift to the other side. Tight hips do much of the work on a cranky low back; this spot is only half the fix."},
+  13:{name:"Glutes", side:"back", pins:[[86,226],[114,226]], tool:"ball (floor)",
+     how:"Sit on the floor, ball under one butt cheek, and lean onto it with a hand propping you. Make slow circles until you find the tender patch, then rest on it for five long breaths. Two spots per side usually."},
+  14:{name:"Hamstrings", side:"back", pins:[[78,300],[122,300]], tool:"ball + chair",
+     how:"Sit on the edge of a chair or a yoga block with the ball under mid-thigh. Slowly straighten and bend the knee a few times, then sink onto the tender spot and breathe. Don't chase the pain — settle around a 5 out of 10."},
+  15:{name:"Calves", side:"back", pins:[[72,390],[128,390]], tool:"foam roller",
+     how:"Sit with the roller under one calf, the other leg stacked on top to add weight. Sweep from ankle to knee slowly, one minute per calf. Pins and needles mean you're on the nerve — shift an inch and lighten the pressure."}
+};
+const ORDER=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+function figure(back){
+  const L=[];
+  const l=(x1,y1,x2,y2)=>L.push(`M${x1},${y1} L${x2},${y2} `);
+  L.push(`M80,48 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 `); // head
+  l(100,68,100,86);                // neck
+  l(100,86,100,178);               // spine
+  l(100,100,60,122);               // shoulder L
+  l(100,100,140,122);              // shoulder R
+  l(60,122,46,232);                // arm L
+  l(46,232,54,246);                // hand L
+  l(140,122,154,232);              // arm R
+  l(154,232,146,246);              // hand R
+  l(100,178,84,190);               // hip crease L
+  l(100,178,116,190);              // hip crease R
+  l(84,190,77,330);                // thigh L
+  l(116,190,123,330);              // thigh R
+  l(77,330,73,432);                // shin L
+  l(123,330,127,432);              // shin R
+  l(73,432,65,438);                // foot L
+  l(127,432,135,438);              // foot R
+  if(back){ l(80,118,72,142); l(120,118,128,142); } // shoulder blades
+  return L.join("");
+}
+function build(){
+  document.getElementById("front").innerHTML=`<path class="body-shape" d="${figure(false)}"/>`;
+  document.getElementById("back").innerHTML=`<path class="body-shape" d="${figure(true)}"/>`;
+  const sides={front:document.getElementById("front"),back:document.getElementById("back")};
+  const list=document.getElementById("list");
+  ORDER.forEach(id=>{
+    const a=AREAS[id];
+    a.pins.forEach(([x,y])=>{
+      const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+      g.setAttribute("class","hot"); g.dataset.id=id;
+      g.innerHTML=`<circle class="pin" cx="${x}" cy="${y}" r="10"/>`+
+        `<circle class="ring" cx="${x}" cy="${y}" r="10"/>`+
+        `<text x="${x}" y="${y+0.5}">${id}</text>`;
+      g.addEventListener("click",()=>select(id));
+      sides[a.side].appendChild(g);
+    });
+    const b=document.createElement("button");
+    b.textContent=`${id} · ${a.name}`; b.dataset.id=id;
+    b.addEventListener("click",()=>select(id));
+    list.appendChild(b);
+  });
+  select(10);
+}
+function select(id){
+  const a=AREAS[id];
+  document.querySelectorAll(".hot").forEach(h=>h.classList.toggle("active",h.dataset.id===String(id)));
+  document.querySelectorAll("#list button").forEach(b=>b.classList.toggle("active",b.dataset.id===String(id)));
+  document.getElementById("selName").textContent=a.name;
+  document.getElementById("selNo").textContent="area "+id+" of 15";
+  document.getElementById("detName").textContent=a.name;
+  document.getElementById("detMeta").textContent=`${a.tool} · ~2 minutes · Part 2: Release`;
+  document.getElementById("detText").textContent=a.how;
+  document.getElementById("detGo").textContent="Full routine, label and cautions: Part 2 of UNSTUCK.";
+  // keep the selected item visible in the list
+  const btn=[...document.querySelectorAll("#list button")].find(b=>b.dataset.id===String(id));
+  if(btn) btn.scrollIntoView({block:"nearest", behavior:"smooth"});
+}
+build();
+</script>
+</body>
+</html>
