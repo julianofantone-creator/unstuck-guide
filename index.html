@@ -3,198 +3,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNSTUCK — The honest healing book</title>
-<meta name="description" content="80+ practices for body, breath and mind. Every one labeled PROVEN, PROMISING or TRADITION — with the sources to back it. No miracle talk. Education, not medical advice.">
+<title>UNSTUCK — A Field Guide to Fascia, Breath & Natural Healing</title>
+<meta name="description" content="The body keeps everything. 80+ practices for fascia, breath and the mind — every one labeled PROVEN, PROMISING or TRADITION, with the sources to back it. No miracle talk. Education, not medical advice.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;600;700&display=swap');
-:root{--ink:#0e0e10;--ink2:#1a1a1d;--paper:#fbfaf6;--muted:#85837b;--line:#e4dfd3;
---amber:#e8a33d;--sage:#7c9a8c;--clay:#c96f4a;}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
+
+:root{
+  --void:#06080e;
+  --deep:#0a0e16;
+  --panel:#0d1119;
+  --panel2:#101522;
+  --gold:#d8a94e;
+  --gold-hi:#f0cf8a;
+  --gold-lo:#9a6b2a;
+  --ivory:#e9e2cf;
+  --parch:#d6cfb8;
+  --muted:#9a927c;
+  --teal:#3fa8a0;
+  --sage:#7c9a8c;    /* PROVEN  */
+  --amber:#e8a33d;   /* PROMISING */
+  --clay:#c96f4a;    /* TRADITION */
+  --hair:rgba(216,169,78,.26);
+  --font-display:'Cinzel', Georgia, serif;
+  --font-body:'EB Garamond', Georgia, serif;
+}
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{font-family:'Public Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;}
-.w{max-width:980px;margin:0 auto;padding:0 24px;}
-/* nav */
-nav{position:sticky;top:0;background:rgba(251,250,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10;}
-nav .w{display:flex;align-items:center;gap:26px;height:62px;}
-.logo{font-family:'Fraunces',serif;font-weight:900;font-size:22px;letter-spacing:.5px;}
-.logo em{font-style:normal;color:var(--amber);}
-nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;}
-nav a:hover{color:var(--clay);}
+body{
+  font-family:var(--font-body);
+  background:var(--void);
+  color:var(--ivory);
+  font-size:18px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+/* cosmic backdrop */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 12% -12%, rgba(63,168,160,.16), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 88% 112%, rgba(201,111,74,.15), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 50% 38%, rgba(216,169,78,.08), transparent 65%),
+    radial-gradient(ellipse 120% 100% at 50% 120%, rgba(10,14,22,1), transparent 70%),
+    var(--void);
+}
+.w{max-width:1040px;margin:0 auto;padding:0 26px;}
+a{color:inherit;}
+
+/* ---------- shared ---------- */
+.gold-text{
+  background:linear-gradient(180deg,#f7dc9a 0%,#e2b45f 42%,#c8933e 68%,#8f6526 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.kicker{
+  font-family:var(--font-display);
+  letter-spacing:.42em;text-transform:uppercase;
+  font-size:11.5px;font-weight:600;color:var(--gold);
+  margin-bottom:20px;
+}
+.verse{
+  font-family:var(--font-body);font-style:italic;
+  font-size:clamp(24px,3.1vw,34px);line-height:1.4;
+  color:var(--parch);max-width:780px;margin:0 auto;text-align:center;
+}
+.verse .ref{
+  display:block;margin-top:16px;font-family:var(--font-display);
+  font-style:normal;font-size:12px;letter-spacing:.34em;color:var(--gold);
+}
+h2.sec{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(24px,3.4vw,36px);letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+h2.sec .thin{font-weight:400;color:var(--muted);font-size:.72em;letter-spacing:.2em;}
+.secsub{color:var(--muted);font-size:18.5px;max-width:660px;margin:0 auto 44px;}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 26px;color:var(--gold);}
+.orn::before,.orn::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--hair));}
+.orn::after{background:linear-gradient(90deg,var(--hair),transparent);}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(6,8,14,.72);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair);
+}
+nav .w{display:flex;align-items:center;gap:22px;height:60px;}
+.logo{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.28em;text-transform:uppercase;}
+.logo span{color:var(--gold);}
+nav .links{display:flex;gap:20px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;}
+nav .links a{text-decoration:none;color:var(--parch);transition:.15s;}
+nav .links a:hover{color:var(--gold);}
 nav .spacer{flex:1;}
-.btn{display:inline-block;background:var(--ink);color:var(--paper)!important;padding:11px 22px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;transition:.15s;}
-.btn:hover{background:var(--clay);}
-.btn.gold{background:var(--amber);color:var(--ink)!important;}
-.btn.gold:hover{background:#f0b45c;}
-.btn.ghost{background:transparent;color:var(--ink)!important;border:1.5px solid var(--ink);padding:9.5px 20.5px;}
-.btn.ghost:hover{background:var(--ink);color:var(--paper)!important;}
-/* hero */
-header{padding:72px 0 56px;display:grid;grid-template-columns:1.15fr .62fr;gap:48px;align-items:start;}
-.kicker{font-size:12.5px;letter-spacing:4px;text-transform:uppercase;color:var(--clay);font-weight:700;margin-bottom:18px;}
-h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(38px,5.2vw,58px);line-height:1.04;letter-spacing:-1px;margin-bottom:22px;}
-h1 .it{font-style:italic;font-weight:600;}
-.lede{font-size:19px;color:#4a4841;max-width:520px;margin-bottom:30px;}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
-.ctas .note{font-size:13.5px;color:var(--muted);max-width:230px;}
-.cover{background:var(--ink);border-radius:8px;padding:30px 26px;color:var(--paper);box-shadow:0 30px 60px -20px rgba(14,14,16,.45), 0 6px 0 -2px rgba(14,14,16,.9) inset;
-  display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;
-  aspect-ratio:2/3;max-width:330px;margin-top:6px;}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;}
-.cover .k{position:relative;z-index:1;font-size:10.5px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);font-weight:700;}
-.cover .t{position:relative;z-index:1;font-family:'Fraunces',serif;font-weight:900;font-size:46px;line-height:1;}
-.cover .s{position:relative;z-index:1;font-family:'Fraunces',serif;font-size:15.5px;color:#e4e2da;}
-.cover .f{position:relative;z-index:1;margin-top:auto;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c9c6bb;}
-/* sections */
-section{padding:64px 0;border-top:1px solid var(--line);}
-h2.sec{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.5px;margin-bottom:10px;}
-.secsub{color:var(--muted);max-width:600px;margin-bottom:36px;}
-/* inside list */
-.insiderow{display:grid;grid-template-columns:88px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline;}
-.insiderow .n{font-family:'Fraunces',serif;font-weight:900;font-size:30px;color:var(--amber);}
-.insiderow h3{font-family:'Fraunces',serif;font-size:21px;margin-bottom:2px;}
-.insiderow p{color:var(--muted);font-size:15.5px;}
+nav .navbtn{font-size:13px;letter-spacing:.1em;}
+@media(max-width:760px){nav .links{display:none;}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-block;font-family:var(--font-display);
+  letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  font-size:14.5px;padding:16px 30px;text-decoration:none;cursor:pointer;
+  border:1px solid var(--hair);color:var(--gold);background:transparent;
+  transition:.18s;border-radius:2px;text-align:center;
+}
+.btn:hover{border-color:var(--gold);background:rgba(216,169,78,.08);}
+.btn.gold{
+  background:linear-gradient(180deg,#f0cf8a,#d8a94e 55%,#b8863a);
+  color:#171104;border:none;box-shadow:0 8px 30px -8px rgba(216,169,78,.45);
+}
+.btn.gold:hover{filter:brightness(1.06);}
+.btn.gold:active{transform:translateY(1px);}
+
+/* ---------- hero ---------- */
+header.hero{position:relative;padding:84px 0 70px;overflow:hidden;}
+header.hero .rays{
+  position:absolute;top:-30%;left:50%;transform:translateX(-50%);
+  width:1400px;height:900px;pointer-events:none;z-index:-1;
+  background:
+    conic-gradient(from 180deg at 50% 0%, transparent 38%, rgba(216,169,78,.05) 46%, transparent 54%, transparent 78%, rgba(216,169,78,.04) 86%, transparent 94%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 78%);
+  mask-image:linear-gradient(to bottom,#000 30%,transparent 78%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .75fr;gap:54px;align-items:center;}
+h1{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(34px,5.4vw,62px);line-height:1.08;letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:22px;
+}
+h1 .g{display:block;}
+.lede{font-size:21px;color:var(--parch);max-width:560px;margin-bottom:18px;}
+.lede em{color:var(--gold-hi);font-style:italic;}
+.honest{font-size:16px;color:var(--muted);max-width:540px;margin-bottom:30px;}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+.ctas .note{font-size:13.5px;color:var(--muted);letter-spacing:.04em;}
+
+/* book cover (CSS, BOW-style) */
+.book{
+  position:relative;width:min(330px,78vw);aspect-ratio:2/3;margin:0 auto;
+  background:linear-gradient(160deg,#12161f,#080b12 60%,#05070c);
+  border:1px solid var(--hair);border-radius:4px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(216,169,78,.1), 0 0 80px -20px rgba(216,169,78,.25);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.book .art{position:absolute;inset:0;opacity:.55;}
+.book .art img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05);}
+.book .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,14,.55),rgba(6,8,14,.82));}
+.book .inner{position:relative;z-index:2;padding:26px 24px;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.book .emblem{margin-bottom:16px;}
+.book .bk{font-family:var(--font-display);letter-spacing:.4em;font-size:10px;color:var(--gold);text-transform:uppercase;}
+.book .bt{font-family:var(--font-display);font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase;line-height:1;margin:12px 0;}
+.book .bs{font-family:var(--font-body);font-style:italic;font-size:14.5px;color:var(--parch);}
+.book .bf{margin-top:auto;font-family:var(--font-display);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:80px 0;border-top:1px solid var(--hair);}
+section .w{text-align:center;}
+section.center-l .w{text-align:left;}
+.secline{width:1px;height:56px;background:linear-gradient(var(--gold),transparent);margin:0 auto 0;}
+
+/* verse band */
+.band{padding:70px 0;text-align:center;}
+
 /* labels */
-.labels{display:grid;gap:18px;}
-.labelrow{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;}
-.chip{display:inline-block;padding:7px 18px;border-radius:999px;color:#fff;font-weight:700;font-size:14px;letter-spacing:2.5px;}
-.chip.sage{background:var(--sage);} .chip.amber{background:var(--amber);} .chip.clay{background:var(--clay);}
-.labelrow h3{font-family:'Fraunces',serif;font-size:19px;margin:10px 0 6px;}
-.labelrow p{color:#4a4841;font-size:15.5px;}
+.labels{display:grid;gap:18px;max-width:860px;margin:0 auto;text-align:left;}
+.labelrow{
+  display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:start;
+  background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1px solid var(--hair);border-radius:6px;padding:28px 30px;
+}
+.chip{
+  display:inline-block;font-family:var(--font-display);
+  padding:8px 18px;border-radius:2px;color:#0c0e13;font-weight:700;
+  font-size:13px;letter-spacing:.24em;
+}
+.chip.sage{background:linear-gradient(180deg,#a7c2b4,#7c9a8c);}
+.chip.amber{background:linear-gradient(180deg,#f0c469,#e8a33d);}
+.chip.clay{background:linear-gradient(180deg,#dc8a65,#c96f4a);}
+.labelrow h3{font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:.08em;margin:12px 0 8px;color:var(--ivory);}
+.labelrow p{color:var(--parch);font-size:16.5px;}
+.ruleline{margin-top:34px;font-style:italic;color:var(--gold-hi);font-size:19px;}
+
+/* twelve doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 auto;text-align:left;}
+.door{
+  display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:start;
+  padding:22px 24px;background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1px solid rgba(216,169,78,.16);border-radius:6px;transition:.18s;
+}
+.door:hover{border-color:var(--gold);transform:translateY(-2px);}
+.door .n{font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--gold);text-align:center;line-height:1;}
+.door h3{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:.06em;margin-bottom:5px;color:var(--ivory);text-transform:uppercase;}
+.door p{color:var(--muted);font-size:15px;line-height:1.55;}
+
 /* find your fix */
-.fyf{display:grid;gap:10px;margin-bottom:26px;}
-.fyfrow{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 20px;background:#fff;border:1px solid var(--line);border-radius:12px;align-items:center;}
-.fyfrow .go{color:var(--clay);font-weight:700;font-size:14.5px;white-space:nowrap;}
-.fyf .more{color:var(--muted);font-size:14.5px;}
+.fyf{display:grid;gap:10px;max-width:820px;margin:0 auto 26px;text-align:left;}
+.fyfrow{
+  display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+  padding:16px 22px;background:rgba(13,17,25,.6);
+  border:1px solid var(--hair);border-radius:4px;transition:.15s;
+}
+.fyfrow:hover{border-color:var(--gold);}
+.fyfrow .q{color:var(--parch);font-size:16.5px;}
+.fyfrow .go{color:var(--gold);font-family:var(--font-display);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.fyf .more{color:var(--muted);font-size:15px;font-style:italic;}
+
+/* what moves */
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:0 auto;text-align:left;}
+.move{padding:26px 24px;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid rgba(216,169,78,.16);border-radius:6px;}
+.move .from{color:var(--muted);font-size:15px;font-style:italic;}
+.move .arrow{display:block;color:var(--gold);font-family:var(--font-display);font-size:18px;margin:8px 0;}
+.move .to{color:var(--ivory);font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.move .sub{color:var(--muted);font-size:14.5px;margin-top:8px;}
+
 /* offer */
-.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 26px;display:flex;flex-direction:column;}
-.card.hot{border:2.5px solid var(--amber);position:relative;}
-.card .best{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amber);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:2px;padding:5px 16px;border-radius:999px;}
-.card h3{font-family:'Fraunces',serif;font-size:23px;margin-bottom:4px;}
-.card .price{font-family:'Fraunces',serif;font-weight:900;font-size:44px;margin:10px 0 2px;}
-.card .price small{font-size:16px;font-weight:600;color:var(--muted);}
-.card .tag2{font-size:13px;color:var(--muted);margin-bottom:18px;}
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto;text-align:left;align-items:stretch;}
+.card{
+  display:flex;flex-direction:column;position:relative;
+  background:linear-gradient(170deg,var(--panel),var(--panel2));
+  border:1px solid var(--hair);border-radius:8px;padding:32px 28px;
+}
+.card.hot{border:1.5px solid var(--gold);box-shadow:0 0 50px -12px rgba(216,169,78,.28);}
+.card .best{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#f0cf8a,#d8a94e);color:#171104;
+  font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.28em;
+  padding:6px 18px;border-radius:2px;white-space:nowrap;
+}
+.card h3{font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:var(--ivory);}
+.card .was{color:var(--muted);font-size:15px;text-decoration:line-through;}
+.card .price{font-family:var(--font-display);font-weight:800;font-size:46px;color:var(--gold-hi);margin:4px 0 2px;}
+.card .price small{font-size:17px;font-weight:600;color:var(--muted);}
+.card .ret{font-size:14px;color:var(--teal);font-style:italic;margin-bottom:18px;}
 .card ul{list-style:none;margin:0 0 24px;flex:1;}
-.card li{padding:7px 0 7px 26px;position:relative;font-size:15px;color:#3f3e3a;border-bottom:1px dashed var(--line);}
-.card li::before{content:"✓";position:absolute;left:0;color:var(--sage);font-weight:700;}
-.card .btn{text-align:center;}
-/* switch */
-.switch{background:var(--ink);color:var(--paper);border-radius:16px;padding:44px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;}
-.switch h2{font-family:'Fraunces',serif;font-weight:700;font-size:30px;letter-spacing:-.5px;line-height:1.15;margin-bottom:14px;}
-.switch p{color:#b5b3aa;font-size:16px;margin-bottom:22px;}
-.switch .ok{color:#d8d6cf;font-size:15px;margin-bottom:8px;}
-.switch .ok::before{content:"— ";color:var(--amber);}
+.card li{padding:8px 0 8px 24px;position:relative;font-size:15.5px;color:var(--parch);border-bottom:1px dashed rgba(216,169,78,.16);}
+.card li::before{content:"❧";position:absolute;left:0;color:var(--gold);font-size:14px;}
+.card .btn{justify-self:end;}
+
+/* honest page */
+.honest-panel{
+  max-width:820px;margin:0 auto;padding:46px 48px;text-align:left;
+  background:linear-gradient(165deg,#131018,#0b0a12);
+  border:1px solid rgba(201,111,74,.35);border-radius:8px;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:38px;align-items:center;
+}
+.honest-panel h2{font-family:var(--font-display);font-weight:700;font-size:26px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;}
+.honest-panel p{color:var(--parch);font-size:16.5px;margin-bottom:16px;}
+.honest-panel .ok{color:var(--ivory);font-size:15.5px;margin-bottom:9px;}
+.honest-panel .ok::before{content:"— ";color:var(--clay);}
+.bigzero{font-family:var(--font-display);font-weight:800;font-size:90px;line-height:1;color:var(--gold-hi);text-align:center;}
+.bigzero small{display:block;font-family:var(--font-body);font-size:15px;font-weight:400;color:var(--muted);font-style:italic;letter-spacing:.02em;}
+
 /* faq */
-details{border-bottom:1px solid var(--line);padding:18px 0;}
-details summary{cursor:pointer;font-family:'Fraunces',serif;font-size:19px;font-weight:600;list-style:none;position:relative;padding-right:30px;}
-details summary::after{content:"+";position:absolute;right:0;top:-4px;font-size:26px;color:var(--amber);font-family:inherit;}
+.faq{max-width:760px;margin:0 auto;text-align:left;}
+details{border-bottom:1px solid var(--hair);padding:20px 0;}
+details summary{
+  cursor:pointer;list-style:none;position:relative;padding-right:34px;
+  font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:.05em;color:var(--ivory);
+}
+details summary::after{content:"+";position:absolute;right:0;top:-4px;font-size:26px;color:var(--gold);}
 details[open] summary::after{content:"−";}
-details p{padding-top:10px;color:#4a4841;font-size:15.5px;}
+details p{padding-top:12px;color:var(--muted);font-size:16.5px;}
+
 /* signup */
-.signup{padding:26px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;}
-#email{width:100%;padding:15px 18px;border:1.5px solid var(--line);border-radius:999px;font-size:16px;font-family:inherit;margin-bottom:12px;background:#fff;}
-#email:focus{outline:none;border-color:var(--amber);}
-.small{font-size:12.5px;color:var(--muted);}
-footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--muted);font-size:13.5px;line-height:1.7;}
-footer .disc{max-width:760px;}
+.signup-grid{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;text-align:left;}
+#email{
+  width:100%;padding:15px 18px;border:1px solid var(--hair);background:rgba(13,17,25,.7);
+  border-radius:3px;font-size:16px;font-family:var(--font-body);color:var(--ivory);margin-bottom:14px;
+}
+#email::placeholder{color:var(--muted);}
+#email:focus{outline:none;border-color:var(--gold);}
+.small{font-size:13px;color:var(--muted);}
+
+footer{border-top:1px solid var(--hair);padding:46px 0 70px;color:var(--muted);font-size:14px;line-height:1.7;}
+footer .disc{max-width:820px;margin:0 auto;text-align:center;}
+footer b{color:var(--parch);font-weight:600;}
+
 @media(max-width:860px){
- header{grid-template-columns:1fr;padding-top:44px;}
- .labelrow{grid-template-columns:1fr;}
- .offer{grid-template-columns:1fr;}
- .switch,.signup{grid-template-columns:1fr;padding:32px 26px;}
+  .hero-grid{grid-template-columns:1fr;gap:40px;}
+  .labelrow{grid-template-columns:1fr;}
+  .doors{grid-template-columns:1fr;}
+  .moves,.offer{grid-template-columns:1fr;}
+  .honest-panel,.signup-grid{grid-template-columns:1fr;padding:32px 26px;}
+  .book{margin-top:8px;}
 }
 </style>
 </head>
 <body>
 <nav><div class="w">
-  <span class="logo">UNSTUCK<em>.</em></span>
-  <a href="#inside">Inside</a><a href="#labels">The labels</a><a href="#fix">Find your fix</a><a href="#offer">Get it</a>
-  <span class="spacer"></span><a class="btn" href="#offer">Get the book</a>
+  <span class="logo">UNSTUC<span>K</span></span>
+  <div class="links">
+    <a href="#inside">The Map</a>
+    <a href="#labels">The Rule</a>
+    <a href="#sample">Read Free</a>
+    <a href="#offer">Get It</a>
+  </div>
+  <span class="spacer"></span>
+  <a class="btn gold navbtn" href="#offer">Get the book</a>
 </div></nav>
 
-<div class="w">
-<header>
-  <div>
-    <div class="kicker">The honest healing book</div>
-    <h1>The healing book that <span class="it">refuses to lie</span> to you.</h1>
-    <p class="lede">Fascia release, breathwork, meditation, shadow work, herbs. 80+ practices for body, mind and spirit — every single one labeled PROVEN, PROMISING or TRADITION, with the studies behind them. No miracle talk. No fake before-and-afters. Just what works, what might, and what we only believe from practice.</p>
-    <div class="ctas">
-      <a class="btn" href="#offer">Get the book — $27</a>
-      <a class="btn ghost" href="#unsub">Get the free one-page reset</a>
-      <span class="note">Free sample first. Always. No card, no catch.</span>
+<header class="hero">
+  <div class="rays"></div>
+  <div class="w">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">The Kingdom of God is within you</div>
+        <h1><span class="gold-text g">Your body</span>remembers everything.</h1>
+        <p class="lede">Every ache, every shallow breath, every knot between your shoulders — <em>the body keeps the books.</em> Fascia, breath, the old machines: this is the field guide to what the body has always known. And it refuses to lie to you.</p>
+        <p class="honest">Eighty-plus practices. Every one labeled <b style="color:var(--sage)">PROVEN</b>, <b style="color:var(--amber)">PROMISING</b>, or <b style="color:var(--clay)">TRADITION</b> — with the sources to back it. No miracle talk. Just the map, and a clear mark of which parts are verified, which are promising, and which are passed down.</p>
+        <div class="ctas">
+          <a class="btn gold" href="#offer">Get the book — $19</a>
+          <a class="btn" href="#unsub">Read the free reset</a>
+          <span class="note">Free first. No card. No catch.</span>
+        </div>
+      </div>
+      <div class="book">
+        <div class="art"><img src="cover_fascia.png" alt="Fascia fibers glowing gold against the dark"></div>
+        <div class="scrim"></div>
+        <div class="inner">
+          <div class="emblem">
+            <svg width="60" height="60" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="46" stroke="#d8a94e" stroke-opacity="0.5"/>
+              <circle cx="50" cy="50" r="34" stroke="#d8a94e" stroke-opacity="0.3"/>
+              <g stroke="#f0cf8a" stroke-width="1.2" fill="rgba(216,169,78,0.12)">
+                <rect x="30" y="30" width="40" height="40"/>
+                <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)"/>
+              </g>
+              <circle cx="50" cy="50" r="6" fill="#f0cf8a"/>
+            </svg>
+          </div>
+          <div class="bk">Body · Mind · Spirit</div>
+          <div class="bt gold-text">Unstuck</div>
+          <div class="bs">A field guide to fascia, breath &amp; natural healing</div>
+          <div class="bf">Proven · Promising · Tradition</div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="cover">
-    <img src="cover_fascia.png" alt="UNSTUCK cover art — fascia fibers in gold and bone light">
-    <div class="k">Body · Mind · Spirit</div>
-    <div class="t">Unstuck.</div>
-    <div class="s">A field guide to fascia, breath &amp; natural healing</div>
-    <div class="f">What's proven. What's promising. What's tradition.</div>
-  </div>
 </header>
-</div>
 
-<section id="inside"><div class="w">
-  <h2 class="sec">What's inside</h2>
-  <p class="secsub">Twelve parts, ordered like a path: from the body you can touch, to the breath you can steer, to the old machines, to the life you're trying to live.</p>
-  <div class="insiderow"><div class="n">01</div><div><h3>The web inside you</h3><p>What fascia actually is, why it stiffens, and how stress becomes stored shape.</p></div></div>
-  <div class="insiderow"><div class="n">02</div><div><h3>Release</h3><p>Balls, rollers, walls. Seven body practices, a 15-area release map, and three ready routines — back, neck, desk.</p></div></div>
-  <div class="insiderow"><div class="n">03</div><div><h3>Breath</h3><p>Eight techniques and a picker that tells you which one fits the moment, with the ones science has actually verified.</p></div></div>
-  <div class="insiderow"><div class="n">04</div><div><h3>Stillness and energy</h3><p>Meditation for people who hate meditating, body scans, grounding, sound.</p></div></div>
-  <div class="insiderow"><div class="n">05</div><div><h3>Energy work</h3><p>Chi, prana, qigong in five minutes, acupressure, tapping — tradition met honestly with evidence.</p></div></div>
-  <div class="insiderow"><div class="n">06</div><div><h3>Shadow work</h3><p>Six practices and twenty journal prompts for the parts of you that went underground.</p></div></div>
-  <div class="insiderow"><div class="n">07</div><div><h3>Emotions in the body</h3><p>Feelings are physical events first. Eight release practices and the map science confirmed.</p></div></div>
-  <div class="insiderow"><div class="n">08</div><div><h3>Waking up</h3><p>Nine teachings from the great traditions, the true math of change, and why there is no quantum leap.</p></div></div>
-  <div class="insiderow"><div class="n">09</div><div><h3>Nature's medicine</h3><p>Sleep, morning light, cold, heat, food. What they do, honestly.</p></div></div>
-  <div class="insiderow"><div class="n">10</div><div><h3>The ancient machines</h3><p>Twelve old techniques from Ayurveda, China, the desert fathers and the dream temples — what the ancients actually did, and what the studies honestly say today.</p></div></div>
-  <div class="insiderow"><div class="n">11</div><div><h3>Herbs, supplements, kitchen</h3><p>A shortlist that earned its place, dosed and cautioned, with five recipes.</p></div></div>
-  <div class="insiderow"><div class="n">12</div><div><h3>The 21-day reset</h3><p>Three weeks, one practice a day. A beginning built to last, not a streak built to break.</p></div></div>
-</div></section>
+<div class="band"><div class="w">
+  <div class="orn">✦</div>
+  <p class="verse">“The light of the body is the eye: if therefore thine eye be single, thy whole body shall be full of light.”<span class="ref">MATTHEW 6:22</span></p>
+  <p style="margin-top:24px;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto;">Two thousand years ago, the sacred texts were describing the nervous system. One breath, one spine, one mind — one light.</p>
+</div></div>
 
 <section id="labels"><div class="w">
-  <h2 class="sec">Three labels. One rule.</h2>
-  <p class="secsub">Every practice in the book carries exactly one. Nobody gets to upgrade a label to sell a page. That rule is the product.</p>
+  <h2 class="sec">Three Labels. <span class="thin">One Rule.</span></h2>
+  <p class="secsub">The ancients spoke in symbols. Science has since caught up to some of them — and quietly confirmed what your grandmother already knew. This book's only job: tell you which is which. And never let a belief be sold as a fact.</p>
   <div class="labels">
-    <div class="labelrow"><div><span class="chip sage">PROVEN</span><h3>Multiple trials or strong meta-analyses</h3></div>
-    <p>Slow breathing for stress markers. Meditation for anxiety. Foam rolling for short-term range of motion. These carry the studies — and the book names them, page by page.</p></div>
-    <div class="labelrow"><div><span class="chip amber">PROMISING</span><h3>Real human evidence, not yet settled</h3></div>
-    <p>Cold exposure, sauna, tapping, ashwagandha. The early findings are interesting and the hype is loud. We tell you exactly what each study was and why it isn't the final word.</p></div>
-    <div class="labelrow"><div><span class="chip clay">TRADITION</span><h3>Centuries of practice, thin modern trials</h3></div>
-    <p>Chakras as attention maps. Qigong. Prayer as a practice. Kept with respect, never dressed up as science, and never thrown away because trials haven't caught up.</p></div>
+    <div class="labelrow">
+      <div><span class="chip sage">PROVEN</span><h3>Multiple trials or strong meta-analyses</h3></div>
+      <p>Slow breathing for stress markers. Meditation for anxiety. Foam rolling for short-term range of motion. These carry the studies — and the book names them, page by page.</p>
+    </div>
+    <div class="labelrow">
+      <div><span class="chip amber">PROMISING</span><h3>Real human evidence, not yet settled</h3></div>
+      <p>Cold exposure, sauna, tapping, ashwagandha. The early findings are interesting and the hype is loud. We tell you exactly what each study was and why it isn't the final word.</p>
+    </div>
+    <div class="labelrow">
+      <div><span class="chip clay">TRADITION</span><h3>Centuries of practice, thin modern trials</h3></div>
+      <p>Chakras as attention maps. Qigong. Prayer as a practice. Kept with respect, never dressed up as science, and never thrown away because trials haven't caught up.</p>
+    </div>
   </div>
+  <p class="ruleline">“Nobody gets to upgrade a label to sell a page. That rule is the product.”</p>
 </div></section>
 
-<section id="sample"><div class="w">
-  <h2 class="sec">Read before you pay</h2>
-  <p class="secsub">Not a teaser. The real thing. Two one-page routines, condensed from the book's own chapters, plus the interactive body map: tap the spot, get the move. If these pages don't earn the other 150, keep all three and skip the book. That deal is printed, not promised.</p>
-  <div class="ctas">
-    <a class="btn gold" href="FREE-Lower-Back-Reset.pdf" download>Lower Back Reset, free</a>
-    <a class="btn ghost" href="FREE-Desk-Body-Reset.pdf" download>Desk Body Reset, free</a>
-    <a class="btn ghost" href="body_map.html">Try the body map</a>
+<section id="inside"><div class="w">
+  <h2 class="sec">Twelve Doors. <span class="thin">One Path.</span></h2>
+  <p class="secsub">From the body you can touch, to the breath you can steer, to the old machines, to the life you're trying to live.</p>
+  <div class="doors">
+    <div class="door"><div class="n">01</div><div><h3>The web inside you</h3><p>What fascia actually is, why it stiffens, and how stress becomes stored shape.</p></div></div>
+    <div class="door"><div class="n">02</div><div><h3>Release</h3><p>Balls, rollers, walls. Seven body practices, a 15-area release map, and three ready routines — back, neck, desk.</p></div></div>
+    <div class="door"><div class="n">03</div><div><h3>Breath</h3><p>Eight techniques and a picker that tells you which one fits the moment, with the ones science has actually verified.</p></div></div>
+    <div class="door"><div class="n">04</div><div><h3>Stillness &amp; energy</h3><p>Meditation for people who hate meditating, body scans, grounding, sound.</p></div></div>
+    <div class="door"><div class="n">05</div><div><h3>Energy work</h3><p>Chi, prana, qigong in five minutes, acupressure, tapping — tradition met honestly with evidence.</p></div></div>
+    <div class="door"><div class="n">06</div><div><h3>Shadow work</h3><p>Six practices and twenty journal prompts for the parts of you that went underground.</p></div></div>
+    <div class="door"><div class="n">07</div><div><h3>Emotions in the body</h3><p>Feelings are physical events first. Eight release practices and the map science confirmed.</p></div></div>
+    <div class="door"><div class="n">08</div><div><h3>Waking up</h3><p>Nine teachings from the great traditions, the true math of change, and why there is no quantum leap.</p></div></div>
+    <div class="door"><div class="n">09</div><div><h3>Nature's medicine</h3><p>Sleep, morning light, cold, heat, food. What they do, honestly.</p></div></div>
+    <div class="door"><div class="n">10</div><div><h3>The ancient machines</h3><p>Twelve old techniques from Ayurveda, China, the desert fathers and the dream temples — what the ancients actually did, and what the studies honestly say today.</p></div></div>
+    <div class="door"><div class="n">11</div><div><h3>Herbs &amp; kitchen</h3><p>A shortlist that earned its place, dosed and cautioned, with five recipes.</p></div></div>
+    <div class="door"><div class="n">12</div><div><h3>The 21-day reset</h3><p>Three weeks, one practice a day. A beginning built to last, not a streak built to break.</p></div></div>
   </div>
 </div></section>
 
 <section id="fix"><div class="w">
-  <h2 class="sec">Find your fix</h2>
-  <p class="secsub">The book opens with dozens of these, and ends with the Whole Map: thirty-eight roads, one glance, every problem routed to its first and second stop. You pick the line that sounds like your life, and it sends you to the pages.</p>
+  <h2 class="sec">Find Your Fix.</h2>
+  <p class="secsub">You don't need a philosophy. You need a starting point. The book ends with the Whole Map: thirty-eight roads, one glance, every problem routed to its first and second stop.</p>
   <div class="fyf">
-    <div class="fyfrow"><span>I want to… loosen a neck that's been stiff for years</span><span class="go">→ Part 2, Neck Reset</span></div>
-    <div class="fyfrow"><span>I want to… stop shallow breathing every time work gets loud</span><span class="go">→ Part 3, Breath</span></div>
-    <div class="fyfrow"><span>I want to… sit at my desk without my shoulders living in my ears</span><span class="go">→ Part 2, Desk Mobility</span></div>
-    <div class="fyfrow"><span>I want to… fall asleep without my mind running the day's footage</span><span class="go">→ Part 3, 4-7-8 + Part 9</span></div>
-    <div class="fyfrow"><span>I want to… do something about the anger that just sits in my chest</span><span class="go">→ Part 7, Release</span></div>
-    <div class="fyfrow"><span>I want to… do something my grandmother's grandmother would recognize</span><span class="go">→ Part 10, The Ancient Machines</span></div>
-    <div class="fyfrow"><span>I want to… start a daily practice I'll actually keep</span><span class="go">→ Part 12, The Reset</span></div>
+    <div class="fyfrow"><span class="q">I want to… loosen a neck that's been stiff for years</span><span class="go">→ Part 2 · Neck Reset</span></div>
+    <div class="fyfrow"><span class="q">I want to… stop shallow breathing every time work gets loud</span><span class="go">→ Part 3 · Breath</span></div>
+    <div class="fyfrow"><span class="q">I want to… sit at my desk without my shoulders living in my ears</span><span class="go">→ Part 2 · Desk Mobility</span></div>
+    <div class="fyfrow"><span class="q">I want to… fall asleep without my mind running the day's footage</span><span class="go">→ Part 3 · 4-7-8</span></div>
+    <div class="fyfrow"><span class="q">I want to… do something about the anger that just sits in my chest</span><span class="go">→ Part 7 · Release</span></div>
+    <div class="fyfrow"><span class="q">I want to… do something my grandmother's grandmother would recognize</span><span class="go">→ Part 10 · The Ancient Machines</span></div>
+    <div class="fyfrow"><span class="q">I want to… start a daily practice I'll actually keep</span><span class="go">→ Part 12 · The Reset</span></div>
   </div>
   <span class="more">Plus the rest: low back, jaw clenching, brain fog, sick days, cramps, 3 a.m. wake-ups, doomscroll loops, grief, restlessness, and the ancient machines.</span>
 </div></section>
 
+<section id="moves"><div class="w">
+  <h2 class="sec">What Moves When You're Unstuck.</h2>
+  <p class="secsub">Nobody's promising a miracle. This is slower and more real than that — the body finishing the sentence it started.</p>
+  <div class="moves">
+    <div class="move"><span class="from">The breath that lives in your chest</span><span class="arrow">↓</span><span class="to">drops to your belly</span><span class="sub">where it was always meant to sit.</span></div>
+    <div class="move"><span class="from">The neck that's been stiff for years</span><span class="arrow">↓</span><span class="to">learns to soften</span><span class="sub">not by force — by finally getting the reason.</span></div>
+    <div class="move"><span class="from">The anger sitting in your ribs</span><span class="arrow">↓</span><span class="to">gets a name and a place to go</span><span class="sub">given a route out instead of a lid.</span></div>
+  </div>
+</div></section>
+
+<section id="sample"><div class="w">
+  <h2 class="sec">Read Before You Pay.</h2>
+  <p class="secsub">Not a teaser. The real thing. Two one-page routines from the book's own chapters, plus the interactive body map: tap the spot, get the move. If these don't earn the other pages, keep them and walk. That deal is printed, not promised.</p>
+  <div class="ctas" style="justify-content:center;">
+    <a class="btn gold" href="FREE-Lower-Back-Reset.pdf" download>Lower Back Reset — free</a>
+    <a class="btn" href="FREE-Desk-Body-Reset.pdf" download>Desk Body Reset — free</a>
+    <a class="btn" href="body_map.html">Try the body map</a>
+  </div>
+</div></section>
+
 <section id="offer"><div class="w">
-  <h2 class="sec">Pick your door</h2>
-  <p class="secsub">Free first. Book second. Kit when the book earns it. Prices are launch-week prices.</p>
+  <h2 class="sec">Pick Your Door.</h2>
+  <p class="secsub">Free first. Book second. Kit when the book earns it. Launch prices.</p>
+
   <div class="offer">
     <div class="card">
-      <h3>Start here</h3><div class="price">$0</div>
-      <div class="tag2">The free sample</div>
+      <h3>The full kit</h3>
+      <span class="was">$67</span>
+      <div class="price">$47</div>
+      <div class="ret">One session at the studio pays for the whole kit.</div>
+      <ul>
+        <li>Everything in the book</li>
+        <li>Printable workbook: trigger log, 20 prompts, 21-day tracker</li>
+        <li>Guided audio: breath, body scan, yoga nidra</li>
+        <li>Cheat sheets: back, neck, breath picker, supplements</li>
+        <li>Interactive body map</li>
+      </ul>
+      <!-- CRAZY MARKETING: paste Whop Kit checkout URL here -->
+      <a class="btn" href="#offer">Get the kit — $47</a>
+    </div>
+
+    <div class="card hot">
+      <span class="best">THE BOOK</span>
+      <h3>Unstuck</h3>
+      <span class="was">$27</span>
+      <div class="price">$19</div>
+      <div class="ret">Less than one co-pay. Less than one massage.</div>
+      <ul>
+        <li>80+ practices, every one labeled</li>
+        <li>Find-your-fix index &amp; 15-area release map</li>
+        <li>21-day reset plan</li>
+        <li>Doctor red flags &amp; full source list</li>
+        <li>Free updates to the current edition</li>
+      </ul>
+      <!-- CRAZY MARKETING: paste Whop Book checkout URL here -->
+      <a class="btn gold" href="#offer">Get Unstuck — $19</a>
+    </div>
+
+    <div class="card">
+      <h3>Start here</h3>
+      <div class="price">$0</div>
+      <div class="ret">The door that costs nothing to open.</div>
       <ul>
         <li>Lower Back Reset, one page</li>
         <li>Desk Body Reset, one page</li>
@@ -203,37 +469,11 @@ footer .disc{max-width:760px;}
       </ul>
       <a class="btn" href="#unsub">Get the free reset</a>
     </div>
-    <div class="card hot">
-      <span class="best">THE BOOK</span>
-      <h3>Unstuck</h3><div class="price">$27 <small>launch: $19</small></div>
-      <div class="tag2">The ebook — full 12 parts</div>
-      <ul>
-        <li>80+ practices, every one labeled</li>
-        <li>Find-your-fix index (23 rows)</li>
-        <li>15-area release map</li>
-        <li>21-day reset plan</li>
-        <li>Doctor red flags &amp; full source list</li>
-        <li>Free updates to the current edition</li>
-      </ul>
-      <a class="btn gold" href="#buy">Get Unstuck — $19</a>
-    </div>
-    <div class="card">
-      <h3>The full kit</h3><div class="price">$67 <small>launch: $47</small></div>
-      <div class="tag2">Book + everything that makes it stick</div>
-      <ul>
-        <li>Everything in the book</li>
-        <li>Printable workbook: trigger log, 20 prompts, 21-day tracker</li>
-        <li>Guided audio: breath, body scan, yoga nidra</li>
-        <li>Cheat sheets: back, neck, breath picker, supplements</li>
-        <li>Interactive body map</li>
-      </ul>
-      <a class="btn" href="#buy">Get the kit — $47</a>
-    </div>
   </div>
 </div></section>
 
-<section style="border-top:1px solid var(--line);"><div class="w">
-  <div class="switch">
+<section><div class="w">
+  <div class="honest-panel">
     <div>
       <h2>The page most wellness brands delete.</h2>
       <p>Part of the book is a list of doctor red flags. Chest pain. One-sided numbness. Pain after a fall. It says: stop, see a doctor. It's printed right in the book, because an honest guide tells you when the guide isn't the answer.</p>
@@ -242,33 +482,34 @@ footer .disc{max-width:760px;}
       <div class="ok">No invented testimonials. If a review is on the page, a real person said it.</div>
     </div>
     <div>
-      <h1 style="font-size:64px;color:var(--amber);margin:0;">$0</h1>
-      <p style="margin:4px 0 0;">for the sample. It's how a book like this should start.</p>
+      <div class="bigzero">$0<small>for the sample. It's how a book like this should start.</small></div>
     </div>
   </div>
 </div></section>
 
 <section><div class="w">
-  <h2 class="sec">Questions people ask</h2>
-  <details><summary>Is this medical advice?</summary><p>No. It's education about practices and what the research on them shows. It is not a diagnosis or a treatment plan, and it never tells you to stop medical care.</p></details>
-  <details><summary>Why the labels? Most books just promise everything.</summary><p>Because promises you can't check are the reason wellness feels like a scam. Labeling every practice means you can check our work — the sources are listed in the back.</p></details>
-  <details><summary>What's the difference between the book and the kit?</summary><p>The kit adds the things a book can't do: audio you can follow with your eyes closed, a printable workbook, cheat sheets, and the interactive body map.</p></details>
-  <details><summary>I've tried foam rolling before. Why would this stick?</summary><p>Most people roll without a target. This book works from the problem — the back, the neck, the jaw, the sleep — and gives each practice a reason and a caution, so you're not guessing on a hard floor.</p></details>
-  <details><summary>What if it's not for me?</summary><p>Then it's not for you. Launch refunds are honored, no questions. The free sample exists so most people know before they pay.</p></details>
+  <h2 class="sec">Questions in the Night.</h2>
+  <div class="faq">
+    <details><summary>Is this medical advice?</summary><p>No. It's education about practices and what the research on them shows. It is not a diagnosis or a treatment plan, and it never tells you to stop medical care.</p></details>
+    <details><summary>Why the labels? Most books just promise everything.</summary><p>Because promises you can't check are the reason wellness feels like a scam. Labeling every practice means you can check our work — the sources are listed in the back.</p></details>
+    <details><summary>What's the difference between the book and the kit?</summary><p>The kit adds the things a book can't do: audio you can follow with your eyes closed, a printable workbook, cheat sheets, and the interactive body map.</p></details>
+    <details><summary>I've tried foam rolling before. Why would this stick?</summary><p>Most people roll without a target. This book works from the problem — the back, the neck, the jaw, the sleep — and gives each practice a reason and a caution, so you're not guessing on a hard floor.</p></details>
+    <details><summary>What if it's not for me?</summary><p>Then it's not for you. Launch refunds are honored, no questions. The free sample exists so most people know before they pay.</p></details>
+  </div>
 </div></section>
 
-<section id="unsub" style="background:var(--ink2);border-top:1px solid #26262a;"><div class="w">
-  <div class="signup">
-    <div>
-      <h2 class="sec" style="color:var(--paper);">Start with the free reset.</h2>
-      <p style="color:#b5b3aa;">One page. Two routines. The 30-second breath. No credit card, no spam — five honest emails, then we go quiet.</p>
+<section id="unsub"><div class="w">
+  <div class="signup-grid">
+    <div style="text-align:left;">
+      <h2 class="sec">Start with the free reset.</h2>
+      <p style="color:var(--muted);">One page. Two routines. The 30-second breath. No credit card, no spam — five honest emails, then we go quiet.</p>
     </div>
     <div>
       <form id="unsubform" onsubmit="return false;">
         <input id="email" type="email" placeholder="you@example.com" required>
-        <button id="unsubbtn" class="btn gold" style="width:100%;font-size:16px;padding:15px;border:none;cursor:pointer;">Send me the reset</button>
+        <button id="unsubbtn" class="btn gold" style="width:100%;border:none;cursor:pointer;">Send me the reset</button>
       </form>
-      <p class="small" style="color:#6d6c66;margin-top:10px;">We send the one-pager instantly and never sell your address.</p>
+      <p class="small" style="margin-top:10px;">We send the one-pager instantly and never sell your address.</p>
     </div>
   </div>
 </div></section>
@@ -280,18 +521,19 @@ footer .disc{max-width:760px;}
 </div>
 
 <script>
-// Single endpoint config: wire the email provider here (Formspree/Buttondown/etc.) at launch.
+// CRAZY MARKETING launch config:
+//  1. UNSUB_ENDPOINT → your email provider (Formspree/Buttondown/etc.)
+//  2. Replace the three "#offer" checkout hrefs above with the Whop checkout URLs.
 const UNSUB_ENDPOINT = null;
 const form = document.getElementById("unsubform");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = document.getElementById("email").value;
   if (!UNSUB_ENDPOINT) {
-    // launch wiring not connected yet — store locally and show honest state
     try { localStorage.setItem("unstuck_lead", JSON.stringify({email, t: Date.now()})); } catch(_) {}
     const dl = document.createElement("div");
-    dl.style.marginTop="14px";
-    dl.innerHTML = "<p style=\'color:#d8d6cf\'>Check your inbox. The pages are also right here:</p><p style=\'margin-top:8px\'><a class=\'btn gold\' style=\'font-size:14px\' href=\'FREE-Lower-Back-Reset.pdf\' download>Lower Back Reset</a> <a class=\'btn gold\' style=\'font-size:14px\' href=\'FREE-Desk-Body-Reset.pdf\' download>Desk Body Reset</a></p><p class=\'small\' style=\'color:#6d6c66;margin-top:10px\'>Five emails, then silence, as advertised.</p>";
+    dl.style.marginTop = "14px";
+    dl.innerHTML = "<p style='color:#d6cfb8'>Check your inbox. The pages are also right here:</p><p style='margin-top:8px'><a class='btn gold' style='font-size:13px' href='FREE-Lower-Back-Reset.pdf' download>Lower Back Reset</a> <a class='btn gold' style='font-size:13px' href='FREE-Desk-Body-Reset.pdf' download>Desk Body Reset</a></p><p class='small' style='margin-top:10px'>Five emails, then silence, as advertised.</p>";
     document.getElementById("unsubbtn").replaceWith(dl);
     return;
   }
